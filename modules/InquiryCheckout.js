@@ -31,6 +31,15 @@ class InquiryCheckout
     static #GET_INQUIRY_GROUP_DETAILS = "GetInquiryGroupDetails";
     static #FINISH_INQUIRY_GROUP = "FinishInquiryGroup";
     static #IS_INQUIRY_GROUP_FINISHED = "IsInquiryGroupFinished";
+    static #MATCH_LECTORS_FOR_INQUIRY = "MatchLectorsForInquiry";
+
+    static async matchLectorsForInquiry(groupId)
+    {
+        var res = await APIController.Post(this.#MODULE, this.#MATCH_LECTORS_FOR_INQUIRY, {
+            'groupId': groupId
+        });
+        return res;
+    }
 
     static async isInquiryGroupFinished(groupId)
     {
